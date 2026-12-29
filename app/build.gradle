@@ -242,3 +242,9 @@ afterEvaluate {
         variant.javaCompileProvider.get().dependsOn(downloadBootstraps)
     }
 }
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("buildNdkBuild")) {
+        task.dependsOn(downloadBootstraps)
+    }
+}
